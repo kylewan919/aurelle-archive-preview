@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aurelle Archive | Pre-Owned Luxury Bags & Bespoke Jewelry</title>
+  <meta name="description" content="Aurelle Archive curates authenticated pre-owned luxury bags and bespoke fine jewelry for clients who value rarity, craftsmanship, and provenance.">
+  <style>
+    :root {
+      --black: #0b0a08;
+      --ink: #17130f;
+      --muted: #6c6258;
+      --ivory: #f8f4ed;
+      --warm: #eee4d6;
+      --gold: #c6a15b;
+      --border: #ddd1c2;
+      --white: #fffdf8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ivory);
+      color: var(--ink);
+      font-family: var(--sans);
+      line-height: 1.55;
+    }
+    img { display: block; height: auto; width: 100%; }
+    a { color: inherit; }
+
+    .announcement {
+      background: var(--black);
+      color: #dfd3c3;
+      font-size: 12px;
+      letter-spacing: .13em;
+      padding: 9px 20px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+
+    .header {
+      align-items: center;
+      background: rgba(248, 244, 237, .94);
+      border-bottom: 1px solid rgba(221, 209, 194, .86);
+      display: grid;
+      gap: 22px;
+      grid-template-columns: 1fr auto 1fr;
+      min-height: 78px;
+      padding: 0 clamp(20px, 4vw, 64px);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .nav, .actions { display: flex; gap: 22px; }
+    .actions { justify-content: flex-end; }
+    .nav a, .actions a {
+      font-size: 12px;
+      letter-spacing: .1em;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+    }
+    .brand {
+      font-family: var(--serif);
+      font-size: clamp(26px, 2.7vw, 38px);
+      letter-spacing: .04em;
+      line-height: 1;
+      text-align: center;
+      text-decoration: none;
+    }
+
+    .kicker {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: .18em;
+      margin: 0 0 16px;
+      text-transform: uppercase;
+    }
+    h1, h2, h3 {
+      font-family: var(--serif);
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+    h1 {
+      font-size: clamp(52px, 8vw, 116px);
+      line-height: .9;
+      margin: 0 0 24px;
+    }
+    h2 {
+      font-size: clamp(42px, 6vw, 84px);
+      line-height: 1;
+      margin: 0 0 18px;
+    }
+    h3 {
+      font-size: 26px;
+      line-height: 1.05;
+      margin: 0;
+    }
+    .intro {
+      color: var(--muted);
+      font-size: 18px;
+      line-height: 1.7;
+      max-width: 720px;
+    }
+    .button {
+      align-items: center;
+      border: 1px solid currentColor;
+      display: inline-flex;
+      font-size: 12px;
+      justify-content: center;
+      letter-spacing: .12em;
+      min-height: 50px;
+      padding: 0 25px;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .button.dark { background: var(--black); border-color: var(--black); color: var(--white); }
+    .button.light { background: var(--ivory); border-color: var(--ivory); color: var(--black); }
+
+    .section {
+      padding: 86px clamp(20px, 4vw, 64px);
+    }
+    .section-inner {
+      margin: 0 auto;
+      max-width: 1240px;
+    }
+
+    .hero {
+      background: var(--black);
+      color: var(--ivory);
+      display: grid;
+      grid-template-columns: minmax(0, .95fr) minmax(360px, 1.05fr);
+      min-height: calc(100vh - 108px);
+    }
+    .hero-copy {
+      align-content: center;
+      display: grid;
+      padding: clamp(48px, 7vw, 92px);
+    }
+    .hero-copy .intro {
+      color: #e9dfd0;
+      font-size: clamp(17px, 1.6vw, 22px);
+      margin: 0 0 34px;
+    }
+    .hero-media {
+      min-height: 540px;
+      position: relative;
+    }
+    .hero-media img {
+      height: 100%;
+      object-fit: cover;
+      position: absolute;
+      inset: 0;
+    }
+    .hero-media::after {
+      background: linear-gradient(90deg, rgba(11,10,8,.5), rgba(11,10,8,0) 42%), linear-gradient(0deg, rgba(11,10,8,.55), transparent 42%);
+      content: "";
+      position: absolute;
+      inset: 0;
+    }
+    .brand-card {
+      background: rgba(11, 10, 8, .72);
+      border: 1px solid rgba(248,244,237,.3);
+      bottom: 28px;
+      color: var(--ivory);
+      left: 28px;
+      max-width: 420px;
+      padding: 24px;
+      position: absolute;
+      z-index: 2;
+    }
+    .brand-card p { color: #dfd4c5; margin: 0; }
+
+    .arrivals-head {
+      align-items: end;
+      display: flex;
+      gap: 24px;
+      justify-content: space-between;
+      margin-bottom: 34px;
+    }
+    .product-row {
+      display: grid;
+      gap: 24px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+    .product {
+      text-decoration: none;
+    }
+    .product-image {
+      background: #eadfce;
+      overflow: hidden;
+    }
+    .product-image img {
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      transition: transform .45s ease;
+    }
+    .product:hover img { transform: scale(1.035); }
+    .product h3 { margin-top: 14px; }
+    .product-meta {
+      color: var(--muted);
+      display: flex;
+      font-size: 13px;
+      gap: 12px;
+      justify-content: space-between;
+      margin-top: 4px;
+    }
+    .tag {
+      border: 1px solid var(--border);
+      color: var(--muted);
+      display: inline-block;
+      font-size: 11px;
+      letter-spacing: .12em;
+      margin-top: 10px;
+      padding: 5px 8px;
+      text-transform: uppercase;
+    }
+
+    .bespoke {
+      background: var(--black);
+      color: var(--ivory);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 680px;
+      padding: 0;
+    }
+    .bespoke img {
+      height: 100%;
+      object-fit: cover;
+    }
+    .bespoke-copy {
+      align-content: center;
+      display: grid;
+      padding: clamp(44px, 6vw, 86px);
+    }
+    .bespoke-copy .intro {
+      color: #e0d4c4;
+      margin-bottom: 28px;
+    }
+    .process {
+      border-top: 1px solid rgba(248,244,237,.2);
+      margin: 6px 0 30px;
+    }
+    .process div {
+      border-bottom: 1px solid rgba(248,244,237,.2);
+      display: flex;
+      gap: 22px;
+      justify-content: space-between;
+      padding: 14px 0;
+    }
+    .process span:first-child {
+      color: var(--gold);
+      font-size: 12px;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+
+    .assurance {
+      background: var(--warm);
+    }
+    .assurance-grid {
+      background: var(--border);
+      display: grid;
+      gap: 1px;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      margin-top: 34px;
+    }
+    .assurance-item {
+      background: var(--warm);
+      min-height: 190px;
+      padding: 26px;
+    }
+    .assurance-item strong {
+      display: block;
+      font-size: 12px;
+      letter-spacing: .14em;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+    .assurance-item span { color: var(--muted); }
+
+    .contact {
+      background: var(--black);
+      color: var(--ivory);
+    }
+    .contact-grid {
+      display: grid;
+      gap: 42px;
+      grid-template-columns: minmax(0, 1.2fr) minmax(300px, .8fr);
+    }
+    .contact .intro { color: #dfd3c3; }
+    .contact-panel {
+      border: 1px solid rgba(248,244,237,.22);
+      padding: 28px;
+    }
+    .contact-panel a {
+      color: var(--ivory);
+      display: block;
+      font-size: 15px;
+      margin: 12px 0;
+      text-decoration: none;
+    }
+    .socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 22px;
+    }
+    .socials a {
+      border: 1px solid rgba(248,244,237,.34);
+      font-size: 12px;
+      letter-spacing: .11em;
+      padding: 10px 12px;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(248,244,237,.14);
+      color: #bfb3a4;
+      display: flex;
+      font-size: 12px;
+      justify-content: space-between;
+      padding: 18px clamp(20px, 4vw, 64px);
+    }
+
+    @media (max-width: 1060px) {
+      .header {
+        grid-template-columns: 1fr;
+        padding-bottom: 16px;
+        padding-top: 16px;
+      }
+      .brand { order: -1; }
+      .nav, .actions { flex-wrap: wrap; justify-content: center; }
+      .hero, .bespoke, .contact-grid { grid-template-columns: 1fr; }
+      .hero-media { min-height: 560px; }
+      .product-row, .assurance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 640px) {
+      .announcement { font-size: 10px; }
+      .nav { display: none; }
+      .actions { gap: 14px; }
+      .hero-copy, .section, .bespoke-copy { padding: 56px 20px; }
+      .hero-media { min-height: 420px; }
+      .brand-card { bottom: 18px; left: 18px; right: 18px; }
+      .arrivals-head { align-items: start; display: grid; }
+      .product-row, .assurance-grid { grid-template-columns: 1fr; }
+      .process div { display: grid; gap: 4px; }
+      footer { display: grid; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="announcement">Third-party authenticated · In-house inventory · Private jewelry consultations</div>
+
+  <header class="header">
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#arrivals">New Arrivals</a>
+      <a href="#bespoke">Bespoke Jewelry</a>
+      <a href="#assurance">Authenticity</a>
+    </nav>
+    <a class="brand" href="#">Aurelle Archive</a>
+    <div class="actions">
+      <a href="#contact">Contact</a>
+      <a href="mailto:hello@aurellearchive.com">Concierge</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" id="brand">
+      <div class="hero-copy">
+        <p class="kicker">Pre-owned luxury bags · Bespoke fine jewelry</p>
+        <h1>Curated Luxury, Authenticated Provenance.</h1>
+        <p class="intro">Aurelle Archive curates authenticated pre-owned designer handbags and private high-jewelry commissions for clients who value rarity, craftsmanship, and trust.</p>
+        <div>
+          <a class="button light" href="#arrivals">View New Arrivals</a>
+          <a class="button" href="#contact">Request Pricing</a>
+        </div>
+      </div>
+      <div class="hero-media">
+        <img src="https://images.unsplash.com/photo-1584917865442-de89df76afd3?auto=format&fit=crop&w=1800&q=90" alt="Model styled with a luxury handbag and fine jewelry">
+        <div class="brand-card">
+          <p class="kicker">A private archive</p>
+          <p>Selected bags, refined jewelry, and a concierge-led buying experience for high-value pieces.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="arrivals">
+      <div class="section-inner">
+        <div class="arrivals-head">
+          <div>
+            <p class="kicker">Latest arrivals</p>
+            <h2>New Arrival Bags</h2>
+            <p class="intro">A simple one-row showcase for the newest pre-owned luxury bags. Pricing can be shown publicly or handled by inquiry.</p>
+          </div>
+          <a class="button dark" href="#contact">Inquire for Availability</a>
+        </div>
+
+        <div class="product-row">
+          <a class="product" href="#contact">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1594223274512-ad4803739b7c?auto=format&fit=crop&w=900&q=85" alt="Black pre-owned luxury handbag">
+            </div>
+            <h3>Classic Black Top Handle</h3>
+            <div class="product-meta"><span>Excellent condition</span><span>Inquiry</span></div>
+            <span class="tag">Authenticated</span>
+          </a>
+
+          <a class="product" href="#contact">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1590874103328-eac38a683ce7?auto=format&fit=crop&w=900&q=85" alt="Tan leather designer handbag">
+            </div>
+            <h3>Vintage Leather Shoulder Bag</h3>
+            <div class="product-meta"><span>Very good condition</span><span>Inquiry</span></div>
+            <span class="tag">Detailed condition notes</span>
+          </a>
+
+          <a class="product" href="#contact">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1622560480654-d96214fdc887?auto=format&fit=crop&w=900&q=85" alt="Luxury handbag with gold hardware">
+            </div>
+            <h3>Gold Hardware Mini Bag</h3>
+            <div class="product-meta"><span>Collector pick</span><span>Inquiry</span></div>
+            <span class="tag">In-house inventory</span>
+          </a>
+
+          <a class="product" href="#contact">
+            <div class="product-image">
+              <img src="https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=900&q=85" alt="Elegant structured luxury handbag">
+            </div>
+            <h3>Structured Evening Bag</h3>
+            <div class="product-meta"><span>Light wear</span><span>Inquiry</span></div>
+            <span class="tag">Insured shipping</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="bespoke" id="bespoke">
+      <img src="https://images.unsplash.com/photo-1617038260897-41a1f14a8ca0?auto=format&fit=crop&w=1600&q=90" alt="High jewelry design and gemstone selection">
+      <div class="bespoke-copy">
+        <p class="kicker">High jewelry commissions</p>
+        <h2>Bespoke Jewelry, Made Around Your Story.</h2>
+        <p class="intro">From engagement rings to one-of-one heirloom pieces, our bespoke jewelry process begins with a private consultation and develops around your stone, silhouette, timeline, and budget.</p>
+        <div class="process">
+          <div><span>01</span><span>Private consultation</span></div>
+          <div><span>02</span><span>Stone and material direction</span></div>
+          <div><span>03</span><span>Custom design proposal</span></div>
+          <div><span>04</span><span>Craftsmanship and final review</span></div>
+        </div>
+        <a class="button light" href="#contact">Learn More</a>
+      </div>
+    </section>
+
+    <section class="section assurance" id="assurance">
+      <div class="section-inner">
+        <p class="kicker">Authenticity guarantee</p>
+        <h2>Buy with confidence.</h2>
+        <p class="intro">Every pre-owned luxury bag is carefully inspected and reviewed before it becomes part of the Aurelle Archive. We focus on clear condition notes, transparent details, and a concierge-led purchase experience.</p>
+        <div class="assurance-grid">
+          <div class="assurance-item"><strong>Third-party authenticated</strong><span>Eligible pieces are reviewed by trusted third-party authentication specialists before listing.</span></div>
+          <div class="assurance-item"><strong>Condition transparency</strong><span>Visible wear, hardware details, corners, interior, and included accessories are documented clearly.</span></div>
+          <div class="assurance-item"><strong>In-house inventory</strong><span>Pieces are selected and managed by Aurelle Archive, not pulled from an open marketplace.</span></div>
+          <div class="assurance-item"><strong>Secure delivery</strong><span>Eligible high-value orders ship with insured U.S. delivery and signature confirmation.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-inner contact-grid">
+        <div>
+          <p class="kicker">Contact us</p>
+          <h2>Request pricing, availability, or a private consultation.</h2>
+          <p class="intro">For bag pricing, sourcing requests, or bespoke jewelry projects, contact our concierge. We will confirm availability, condition details, authentication information, and shipping options.</p>
+          <a class="button light" href="mailto:hello@aurellearchive.com?subject=Aurelle%20Archive%20Inquiry">Email Concierge</a>
+        </div>
+        <div class="contact-panel">
+          <p class="kicker">Aurelle Archive</p>
+          <a href="mailto:hello@aurellearchive.com">hello@aurellearchive.com</a>
+          <a href="tel:+10000000000">+1 000 000 0000</a>
+          <div class="socials">
+            <a href="#">Instagram</a>
+            <a href="#">TikTok</a>
+            <a href="#">Pinterest</a>
+            <a href="#">WhatsApp</a>
+            <a href="#">Xiaohongshu</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>© 2026 Aurelle Archive</span>
+    <span>Authenticated luxury bags · Bespoke fine jewelry</span>
+  </footer>
+</body>
+</html>
